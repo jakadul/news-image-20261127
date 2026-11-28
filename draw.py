@@ -39,7 +39,7 @@ NAVY, RED, GOLD, INK, GREY, LINE = (16, 38, 63), (168, 32, 28), (198, 148, 42), 
 SKY, SKY2, SLATE = (214, 226, 236), (188, 205, 222), (70, 84, 102)
 GREEN_OK = (44, 110, 60)
 
-CHIP_FILL = {"REPORTED": GREEN_OK, "CLAIM": GOLD, "ONGOING": (36, 92, 160)}
+CHIP_FILL = {"REPORTED": GREEN_OK, "CLAIM": GOLD, "ONGOING": (36, 92, 160), "FORECAST": (36, 92, 160)}
 
 img = Image.new("RGB", (W, W), CREAM)
 d = ImageDraw.Draw(img)
@@ -271,24 +271,25 @@ SCENES = {"drone": sc_drone, "tanker": sc_tanker, "seats": sc_seats, "storm": sc
 
 def card(x, y, w, h, n, kicker, headline, summary, source, chip_label, scene, hero=False):
     rect(x, y, w, h, fill=PAPER, outline=LINE)
-    sh = 104 if hero else 46
+    sh = 78 if hero else 38
     SCENES[scene](x + 3, y + 3, w - 6, sh)
     badge(x + 7, y + 7, n)
     ky = y + sh + 9
     text(x + 8, ky, kicker, F(SANS_B, 9.5 if hero else 8.5), fill=RED)
-    hf = F(SERIF_B, 19 if hero else 13.5)
+    hf = F(SERIF_B, 14.5 if hero else 12.5)
     hy = para(x + 8, ky + (15 if hero else 13), headline, hf, w - 16,
-              23 if hero else 16.5, max_lines=3 if hero else 2)
+              17 if hero else 15, max_lines=3 if hero else 2)
     para(x + 8, hy + 1, summary, F(SANS, 10.5 if hero else 9), w - 16,
-         13.5 if hero else 11.5, fill=(52, 52, 52), max_lines=3 if hero else 2)
+         12 if hero else 10.5, fill=(52, 52, 52), max_lines=2)
     text(x + 8, y + h - 15, source, F(SANS, 8.5), fill=GREY)
     chip(x + w - (tw(chip_label, F(SANS_B, 8.5)) + 10) - 7, y + h - 17, chip_label,
          CHIP_FILL[chip_label])
 
 
 # ------------------------------------------------------------------ bands
-HEIGHTS = {"topbar": 25, "masthead": 100, "strap": 22, "chips": 22, "timeline": 36,
-           "heroes": 254, "row1": 150, "row2": 150, "also": 177, "datecheck": 40, "footer": 40}
+HEIGHTS = {"topbar": 25, "masthead": 88, "strap": 20, "chips": 20, "timeline": 30,
+           "stats": 44, "heroes": 200, "row1": 128, "row2": 128, "also": 266,
+           "datecheck": 36, "footer": 34}
 BAND, y = {}, 0
 for name, h in HEIGHTS.items():
     BAND[name] = (y, y + h)
@@ -311,11 +312,11 @@ head = f"{S_.story_count()} STORIES · {len(S_.REGIONS)} REGIONS · ALL FROM THI
 text(1024 - M, y0 + 6, head, F(SANS_B, 11.5), fill=(255, 255, 255), anchor="ra")
 assert tw(S_.BRAND, F(SANS_B, 11.5)) + tw(head, F(SANS_B, 11.5)) + 3 * M <= 1024
 
-assert S_.story_count() == 36, f"page carries {S_.story_count()} stories, not 36"
+assert S_.story_count() == 56, f"page carries {S_.story_count()} stories, not 56"
 assert S_.region_total() == S_.story_count(), "region counts do not sum to the story count"
 
 my = BAND["masthead"][0]
-mf = fit(S_.MASTHEAD_DATE, SERIF_B, 996, 108)
+mf = fit(S_.MASTHEAD_DATE, SERIF_B, 996, 92)
 text(512, my, S_.MASTHEAD_DATE, mf, fill=NAVY, anchor="ma")
 bot = my + tw("X", mf) * 0.75
 rect(M, BAND["masthead"][1] - 3, 1000, 2, fill=NAVY)
@@ -345,9 +346,18 @@ for tme, lab in S_.TIMELINE:
     sx += 148
 assert sx - 148 + tw(S_.TIMELINE[-1][1], F(SANS, 8)) <= 1012
 
+# ------------------------------------------------------------------ stat strip
+ty2 = BAND["stats"][0]
+rect(M, ty2, 1000, 38, fill=NAVY)
+tw_ = 1000 / len(S_.STATS)
+for i, (big, cap) in enumerate(S_.STATS):
+    sx2 = M + i * tw_
+    text(sx2 + 6, ty2 + 3, big, F(SERIF_B, 15), fill=GOLD)
+    para(sx2 + 6, ty2 + 22, cap, F(SANS, 7), tw_ - 10, 9, fill=(205, 216, 230), max_lines=1)
+
 # ------------------------------------------------------------------ heroes + numbers
 HY = BAND["heroes"][0]
-HH, HW = 252, 244
+HH, HW = 198, 244
 for i, st in enumerate(S_.HEROES):
     card(M + i * (HW + GAP), HY, HW, HH, *st, hero=True)
 assert_clear("row1", "hero cards", HY + HH)
@@ -355,36 +365,37 @@ assert_clear("row1", "hero cards", HY + HH)
 nx = M + 3 * (HW + GAP)
 rect(nx, HY, 1024 - M - nx, HH, fill=NAVY)
 text(nx + 14, HY + 12, "THE DAY IN NUMBERS", F(SANS_B, 13), fill=GOLD)
-ny = HY + 34
+ny = HY + 30
 for big, cap in S_.NUMBERS:
-    text(nx + 14, ny, big, F(SERIF_B, 21), fill=(255, 255, 255))
-    para(nx + 14, ny + 27, cap, F(SANS, 9), 1024 - M - nx - 24, 11.5,
+    text(nx + 14, ny, big, F(SERIF_B, 16.5), fill=(255, 255, 255))
+    para(nx + 14, ny + 21, cap, F(SANS, 8), 1024 - M - nx - 24, 10.5,
          fill=(196, 208, 224), max_lines=1)
-    ny += 35
+    ny += 27
 assert ny <= HY + HH, "numbers panel overflows its band"
 
 # ------------------------------------------------------------------ card rows
 CW = 193
+ROW_H = 126
 for band, rows in (("row1", S_.ROW1), ("row2", S_.ROW2)):
     ry = BAND[band][0]
     for i, st in enumerate(rows):
-        card(M + i * (CW + GAP), ry, CW, 148, *st)
-    assert_clear("row2" if band == "row1" else "also", f"{band} cards", ry + 148)
+        card(M + i * (CW + GAP), ry, CW, ROW_H, *st)
+    assert_clear("row2" if band == "row1" else "also", f"{band} cards", ry + ROW_H)
     assert M + (len(rows) - 1) * (CW + GAP) + CW <= 1024 - M, f"{band} overflows horizontally"
 
 # ------------------------------------------------------------------ also + map
 AY = BAND["also"][0]
 text(M, AY, "ALSO ON FRIDAY 27 NOVEMBER", F(SANS_B, 12), fill=NAVY)
 rect(M, AY + 20, 730, 1.5, fill=NAVY)
-af = F(SANS, 9.5)
+af = F(SANS, 9)
 for i, item in enumerate(S_.ALSO):
-    col, row = divmod(i, 12)
-    ax, ayy = M + col * 372, AY + 26 + row * 12.6
+    col, row = divmod(i, 22)
+    ax, ayy = M + col * 372, AY + 24 + row * 11.0
     text(ax, ayy, str(14 + i), F(SANS_B, 9.5), fill=RED)
     para(ax + 22, ayy, item, af, 342, 11.5, max_lines=1)
-assert AY + 26 + 11 * 12.6 + 12 <= BAND["also"][1]
+assert AY + 24 + 21 * 11.0 + 10 <= BAND["also"][1]
 
-MX, MW, MH = 758, 254, 152
+MX, MW, MH = 758, 254, 138
 rect(MX, AY, MW, MH, fill=(233, 238, 240), outline=LINE)
 text(MX + 8, AY + 5, "WHERE IT HAPPENED", F(SANS_B, 9.5), fill=NAVY)
 text(MX + MW - 8, AY + 5, "pins = pictured stories", F(SANS, 8), fill=GREY, anchor="ra")
@@ -406,9 +417,11 @@ assert_clear("datecheck", "map", AY + MH)
 # ------------------------------------------------------------------ honesty furniture
 DY = BAND["datecheck"][0]
 rect(M, DY, 1000, 34, fill=PAPER, outline=RED, width=1.5)
-text(20, DY + 5, "DATE CHECK", F(SANS_B, 10.5), fill=RED)
-dbot = para(104, DY + 5, S_.DATE_CHECK, F(SANS, 9.5), 896, 11.5, max_lines=2)
-assert dbot <= DY + 34, "date check copy overflows its box"
+text(20, DY + 4, S_.DATE_CHECK_LABEL, F(SANS_B, 10), fill=RED)
+text(992, DY + 4, S_.DATE_CHECK_TAG, F(SANS_B, 9), fill=RED, anchor="ra")
+for i, item in enumerate(S_.DATE_CHECK_ITEMS):
+    col, row = divmod(i, 4)
+    text(20 + col * 372, DY + 18 + row * 9.5, "x " + item, F(SANS, 8.5), fill=INK)
 
 FY = BAND["footer"][0]
 hbot = para(M, FY, S_.HOW_SURE, F(SANS, 9), 1000, 11.5, max_lines=2)

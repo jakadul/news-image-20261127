@@ -9,12 +9,12 @@ MASTHEAD_DATE = "Friday 27 November 2026"
 BRAND = "THE WORLD IN ONE DAY"
 STRAP = "Russia fires 155 drones over Ukraine · Iran says tankers hit mines in Hormuz · NZ coalition falls one seat short"
 
-REGIONS = [("N. AMERICA", 6, (36, 92, 160)), ("LATIN AMERICA", 3, (178, 102, 40)),
-           ("W. EUROPE", 6, (64, 110, 160)), ("E. EUROPE", 4, (140, 60, 130)),
-           ("MIDDLE EAST", 5, (178, 44, 40)), ("E. ASIA", 5, (44, 130, 110)),
-           ("S. ASIA", 1, (110, 140, 44)), ("SE ASIA", 1, (70, 150, 170)),
-           ("AFRICA", 3, (190, 140, 30)), ("OCEANIA", 1, (90, 90, 160)),
-           ("WORLD", 1, (100, 100, 100))]
+REGIONS = [("N. AMERICA", 8, (36, 92, 160)), ("LATIN AMERICA", 3, (178, 102, 40)),
+           ("W. EUROPE", 9, (64, 110, 160)), ("E. EUROPE", 4, (140, 60, 130)),
+           ("MIDDLE EAST", 5, (178, 44, 40)), ("E. ASIA", 6, (44, 130, 110)),
+           ("S. ASIA", 6, (110, 140, 44)), ("SE ASIA", 3, (70, 150, 170)),
+           ("AFRICA", 4, (190, 140, 30)), ("OCEANIA", 6, (90, 90, 160)),
+           ("WORLD", 2, (100, 100, 100))]
 
 TIMELINE = [("00:30", "US outages peak 961,000"), ("01:00", "NZ final count 65/130"),
             ("07:00", "Shanghai close: CSI +4.2%"), ("08:06", "Kyiv: 155 drones counted"),
@@ -64,7 +64,7 @@ ROW2 = [
      "Xinhua", "REPORTED", "stars"),
     (10, "NEW YORK · PARADE", "Macy's parade postponed — a first",
      "Pushed to Saturday by the storm; first weather postponement in 100 years.",
-     "Reuters · AP", "REPORTED", "balloon"),
+     "Reuters · AP", "FORECAST", "balloon"),
     (11, "TOKYO · ECONOMY", "Tokyo core inflation quickens to 2.9%",
      "Fastest in 16 months; above the BoJ's 2% target a third straight month.",
      "Reuters", "REPORTED", "chart_up"),
@@ -100,11 +100,44 @@ ALSO = [
     "Manila — record $6.95bn October trade deficit as imports jump",
     "Rome — FAO and WFP warn hunger will worsen in 16 hotspots",
     "Bissau — Guinea-Bissau delays elections until 2028",
+    "Kyiv — grid operator warns of a new attack wave",
+    "Baku — BP restarts the Shah Deniz oil station",
+    "Khartoum — Sudanese families return to a ruined capital",
+    "Dhaka — Bangladesh arrests two senior officers",
+    "Karachi — five-storey collapse: 4 dead, 17 missing",
+    "Kuala Lumpur — Anwar fights the cost of living",
+    "Jakarta — EU and Indonesia finalise a trade pact",
+    "Atlanta — judge halts Georgia's 2020 records order",
+    "Doha — Rising Stars semi-final: Shaheens v Bangladesh",
+    "Solomon Is. — M5.1 quake shakes Malaita",
+    "Hanoi — US and Vietnam agree a dioxin clean-up",
+    "Pittsburgh — Broncos at Steelers on Black Friday",
+    "Bologna — Davis Cup semi-final: Italy v Czechia",
+    "United States — 30-year mortgage rate edges up",
+    "Australia — Virgin staff strike at four airports",
+    "Australia — 3.3t of meth seized from a mothership",
+    "New Delhi — cabinet meets on the quota bill",
+    "Washington — US and China agree an AI hotline",
+    "Global — the dollar sits near a 22-month high",
+    "London — UK car output up 4.8% in October",
 ]
+
 
 PINS = {1: (128, 36), 2: (150, 52), 3: (236, 108), 4: (50, 42), 5: (143, 48),
         6: (197, 40), 7: (60, 48), 8: (188, 46), 9: (114, 32), 10: (42, 50),
         11: (208, 44), 12: (138, 54), 13: (118, 62)}
+
+STATS = [("20+", "countries hit by Amazon walkouts"), ("$12.9B", "Black Friday online sales, Adobe"),
+         ("800,000", "left without power by the storm"), ("2", "killed in the Kuwait drone strike"),
+         ("7,000 t", "diesel spilled off Brazil"), ("400,000", "special votes counted in NZ"),
+         ("$622M", "US F-16 package cleared for Ukraine")]
+
+DATE_CHECK_LABEL = "DATE CHECK — THESE ARE NOT 27 NOVEMBER"
+DATE_CHECK_TAG = "big stories rivals dated wrong"
+DATE_CHECK_ITEMS = ["Bangkok refinery blast, 9 hurt — 26 Nov", "Macy's 100th parade postponed — 25 Nov",
+                    "Trump 25% India tariff — 26 Nov", "Cairo tanker fire: 31 dead — 25 Nov",
+                    "Murmansk governor detained — 25 Nov", "26/11 Mumbai attacks tributes — 26 Nov",
+                    "Ramaphosa impeachment report — 26 Nov", "Qantas: Air NZ planes in airport probe — 26 Nov"]
 
 DATE_CHECK = ("Every story on this page happened or was first reported on Friday 27 November 2026 (UTC). "
               "Left out, because they belong to another day: Cairo fuel-tanker fire, 31 dead (Wednesday) · "
